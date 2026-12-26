@@ -21,7 +21,8 @@
     const w = hero.clientWidth, h = hero.clientHeight, s = scene();
     // The hills start under the words, however short the window is.
     const under = (least, gap) => Math.min(0.8, Math.max(least, ($('.facts').getBoundingClientRect().bottom - hero.getBoundingClientRect().top + gap) / h));
-    if (w >= 1000) return { tall: 474, o: { horizon: under(0.71, 56), road: 0.535, sun: [0.6, s.moon ? 0.32 : 0.62], clouds: [[0.66, 0.2, 0.8, 0.8], [0.52, 0.42, 0.5, 0.6], [0.95, 0.52, 0.9, 0.7]] } };
+    // Until there's room beside the words, the sun sits higher up, next to the title.
+    if (w >= 1000) return { tall: 474, o: { horizon: under(0.71, 56), road: 0.535, sun: [0.6, s.moon || w < 1280 ? 0.32 : 0.62], clouds: [[0.66, 0.2, 0.8, 0.8], [0.52, 0.42, 0.5, 0.6], [0.95, 0.52, 0.9, 0.7]] } };
     if (w >= 640) return { tall: h / 1.25, o: { horizon: under(0.62, 90), sun: [0.86, 0.72] } };
     return { tall: h, o: { horizon: under(0.6, 84), sun: s.moon ? [0.7, 0.86] : [0.83, 0.955], stops: [0, 0.66, 1], clouds: [[0.99, 0.985, 0.6, 0.7], [0.16, 0.945, 0.7, 0.75]] } };
   }
