@@ -35,6 +35,7 @@ Already have it? Open **Settings** in Odo and tap **Check for updates**. The [ol
 - **It starts when you tap Accept** and stops after the last drop-off, so the drive home isn't in it
 - **Or pick another way:** the whole time Spark is open, or only when you press Start
 - **Taxes:** every drive at the IRS rate for its date, with tolls and parking on top, as a PDF or a spreadsheet
+- **Your state:** what else comes off there, like the part of your registration that's a tax, and your car loan's interest
 - **Earnings:** what you make a mile and an hour, and which stores pay best
 - **Missed one?** Add miles for any day, and fix the miles, the day or the pay of any order
 
