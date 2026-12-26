@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-look="spark" data-tone="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Odo: a mileage log for Spark drivers</title>
+<meta name="description" content="A free Android app that counts the miles of every Spark order by itself and keeps the log for your taxes, on your phone and nowhere else.">
+<meta property="og:title" content="Odo, the mileage log that writes itself">
+<meta property="og:description" content="Accept an order in Spark and drive. Odo counts the miles and keeps the log for your taxes. Free, for Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jitterzz.github.io/odo-updates/">
+<meta property="og:image" content="https://jitterzz.github.io/odo-updates/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0053E2">
+<link rel="icon" href="icons/spark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/spark.png">
+<link rel="preload" href="fonts/odo_straight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="looks.css">
+<link rel="stylesheet" href="page.css">
+<script src="looks.js"></script>
+<script>
+  // The look in the address (?look=blossom-dark), or the phone's own light or dark, before anything's drawn.
+  (function () {
+    var d = document.documentElement, m = /[?&]look=([a-z]+)(?:-(light|dark))?/.exec(location.search);
+    if (m && LOOKS[m[1]]) d.dataset.look = m[1];
+    d.dataset.tone = m && m[2] || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    d.classList.add('js');
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <canvas class="land" aria-hidden="true"></canvas>
+  <canvas class="lane" aria-hidden="true"></canvas>
+  <nav class="wrap bar" aria-label="Page">
+    <a class="name" href="#top"><img src="icons/spark.svg" alt="" width="34" height="34">Odo</a>
+    <span class="links"><a href="#looks">Looks</a><a href="#taxes">Taxes</a><a href="#private">Privacy</a><a href="#install">Install</a></span>
+    <a class="news" href="#new">What’s new</a>
+  </nav>
+  <div class="wrap words">
+    <h1>The mileage log that writes itself, for Spark drivers</h1>
+    <p class="lead">Accept an order in Spark and drive. Odo counts the miles by GPS, stops after the last drop-off, and keeps the log for your taxes.</p>
+    <a class="btn" id="get" href="https://github.com/Jitterzz/odo-updates/releases/latest/download/Odo.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Android</a>
+    <p class="facts">Free, for Android 8 and newer</p>
+  </div>
+  <button class="sign" type="button" hidden aria-label="Play the drive again">
+    <span class="state"><i></i><b>Counting</b></span>
+    <span class="number"><b>12.8</b> mi</span>
+  </button>
+  <div class="phone tall"><img data-shot="live" src="img/live-spark-light.webp" width="768" height="1664" alt="Odo counting an order: 12.8 miles so far, 41 minutes, $9.73 to deduct"></div>
+  <svg class="hill" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C28 2 66 36 100 14V41H0Z"/></svg>
+</header>
+
+<main id="main">
+  <section class="wrap pair" id="counts">
+    <div class="text">
+      <h2>Miles from Accept to the last drop-off</h2>
+      <p>Only driving counts, measured by your phone’s GPS. Shopping an order or walking to a door adds nothing.</p>
+      <h3>Two other ways to count</h3>
+      <ul class="ways">
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-16a2 2 0 0 1 2 -2z"/><path d="M12 18h0.01"/></svg><b>While Spark is open</b> All the driving in your shift, waiting for orders too.</li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008 -1.728l11.997 6.998a2 2 0 0 1 0.003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg><b>Only when you press Start</b> It never looks at Spark, so it works with any app.</li>
+      </ul>
+    </div>
+    <ol class="trip card">
+      <li><time>2:12 PM</time><b>You tap Accept</b><span>The GPS starts by itself</span></li>
+      <li><time>2:21 PM</time><b>Pickup at the store</b><span>Waiting adds nothing</span></li>
+      <li><time>2:38 PM</time><b>First drop-off</b><span>So far 6.9 mi</span></li>
+      <li><time>3:04 PM</time><b>Last drop-off</b><span>12.8 mi goes in the log</span></li>
+      <li class="left"><time>3:25 PM</time><b>Home</b><span>This drive is left out</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap pair" id="taxes">
+    <div class="text">
+      <h2>A tax log with the IRS rate worked out</h2>
+      <p>Each drive gets the rate for its date: 72.5¢ a mile through June 2026, and 76¢ since July. Tolls, parking and gear go on top.</p>
+      <p>Save the year as a PDF or a spreadsheet, with the date, time and store of every drive.</p>
+      <p>You also see what you earn a mile and an hour, and which stores pay best.</p>
+    </div>
+    <div class="stage papers">
+      <img class="paper" src="img/pdf.webp" width="765" height="990" loading="lazy" alt="The first page of Odo’s PDF: the year’s miles and amounts, then every drive">
+      <div class="phone"><img data-shot="taxes" src="img/taxes-spark-light.webp" width="768" height="1664" loading="lazy" alt="Odo’s Money page: $1,813.84 to deduct in 2026, with the miles of each month"></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="looks">
+    <div class="over">
+      <h2>10 looks for the app, day and night</h2>
+      <p>Tap one and this page changes the way the app does. On Android 12 and newer there’s one more, made from your wallpaper.</p>
+    </div>
+    <div class="stage show">
+      <canvas class="view" aria-hidden="true"></canvas>
+      <div class="which" aria-live="polite"><b>Spark</b><span>Blue sky and a yellow sun</span></div>
+      <div class="phone"><img data-shot="home" src="img/home-spark-light.webp" width="768" height="1664" loading="lazy" alt="Odo’s home screen in the look you picked"></div>
+      <img class="widget" data-shot="pick" src="img/pick-spark-light.webp" width="960" height="480" loading="lazy" alt="Odo’s widget for the phone’s home screen">
+    </div>
+    <div class="picker">
+      <div class="tiles" role="group" aria-label="Looks"></div>
+      <div class="seg" role="group" aria-label="Day or night"><button type="button" data-tone="light"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66 -1.41 1.41"/><path d="m19.07 4.93 -1.41 1.41"/></svg>Light</button><button type="button" data-tone="dark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1 -9.473 -9.472c0.405 -0.022 0.617 0.46 0.402 0.803a6 6 0 0 0 8.268 8.268c0.344 -0.215 0.825 -0.004 0.803 0.401"/></svg>Dark</button></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="private">
+    <div class="over">
+      <h2>Your miles stay on your phone</h2>
+      <p>Drivers can’t see each other’s logs, and we can’t see any of them. There’s no account to make and no server to send them to.</p>
+    </div>
+    <div class="two">
+      <div class="card kept">
+        <h3>On your phone</h3>
+        <ul>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15"/><path d="M15 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"/><path d="M3 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"/></svg>Miles, times and stores</li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z"/><path d="M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z"/><path d="M6 12h0.01M18 12h0.01"/></svg>Pay, tips and notes</li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2 -2v-2a3 3 0 0 1 0 -6V7a2 2 0 0 0 -2 -2H4a2 2 0 0 0 -2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>Tolls, parking and other costs</li>
+          <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a9 3 0 1 0 18 0a9 3 0 1 0 -18 0z"/><path d="M3 12a9 3 0 0 0 5 2.69"/><path d="M21 9.3V5"/><path d="M3 5v14a9 3 0 0 0 6.47 2.88"/><path d="M12 12v4h4"/><path d="M13 20a5 5 0 0 0 9 -3 4.5 4.5 0 0 0 -4.5 -4.5c-1.33 0 -2.54 0.54 -3.41 1.41L12 16"/></svg>A copy in your own Google backup, unless you turn that off</li>
+        </ul>
+      </div>
+      <div class="card sent">
+        <h3>Sent to us</h3>
+        <p class="nothing">Nothing</p>
+        <p>Odo goes online to ask GitHub for a new version, and can’t reach any other site. You can turn that off too. All we see is how many times it’s been downloaded.</p>
+      </div>
+    </div>
+    <ul class="row">
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5 -3.5 7.5 -7.66 8.95a1 1 0 0 1 -0.67 -0.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1 -1c2 0 4.5 -1.2 6.24 -2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4 -4"/></svg>No ads and no tracking</li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993 -5.539 10.193 -7.399 11.799a1 1 0 0 1 -1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><path d="M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z"/></svg>Your route isn’t saved, only the number of miles</li>
+      <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0 -2 -2 2 2 0 0 0 -2 2"/><path d="M14 10V4a2 2 0 0 0 -2 -2 2 2 0 0 0 -2 2v2"/><path d="M10 10.5V6a2 2 0 0 0 -2 -2 2 2 0 0 0 -2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1 -8 8h-2c-2.8 0 -4.5 -0.86 -5.99 -2.34l-3.6 -3.6a2 2 0 0 1 2.83 -2.82L7 15"/></svg>It reads Spark’s offer and trip, and never taps anything</li>
+    </ul>
+  </section>
+
+  <section class="wrap pair" id="install">
+    <div class="text">
+      <h2>How to install Odo</h2>
+      <ol class="steps">
+        <li>Tap <a href="https://github.com/Jitterzz/odo-updates/releases/latest/download/Odo.apk">Download for Android</a> on your phone and open the file.</li>
+        <li>Let your browser install it. Android asks because Odo isn’t in the Play Store.</li>
+        <li>Open Odo, pick when it counts, and allow what it needs, one thing at a time.</li>
+      </ol>
+      <p class="note">If Android says a setting is restricted, open Odo’s App info, tap the 3 dots at the top, then Allow restricted settings.</p>
+    </div>
+    <div class="stage"><div class="phone"><img data-shot="setup2" src="img/setup2-spark-light.webp" width="768" height="1664" loading="lazy" alt="Odo’s setup, which explains each thing it asks for"></div></div>
+  </section>
+
+  <section class="wrap" id="new">
+    <h2>What’s new in Odo 1.1</h2>
+    <p class="when">Already have it? Open Settings in Odo and tap Check for updates.</p>
+    <div class="changes card"><ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5 -5"/></svg>A whole new look, with your own car on the road</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5 -5"/></svg>10 looks, each in light and dark, plus one from your wallpaper. The app icon comes in 8 colors</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5 -5"/></svg>Pick when it counts: every order, the whole time Spark is open, or only when you press Start</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5 -5"/></svg>Add miles for any day you missed, and fix the miles, day or pay on any order</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5 -5"/></svg>A calendar of every day you drove</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5 -5"/></svg>What you earn a mile and an hour, and which stores pay best</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5 -5"/></svg>Tolls, parking and gear, added to what you can deduct</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5 -5"/></svg>A PDF for your tax person, next to the spreadsheet</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5 -5"/></svg>A widget for your home screen, and a button at the top of your phone</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5 -5"/></svg>Your miles stay on your phone, and nobody else can see them</li></ul></div>
+    <details class="older" hidden><summary>Older versions</summary></details>
+    <template id="check"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5 -5"/></svg></template>
+  </section>
+
+  <section class="wrap" id="questions">
+    <h2>Questions and answers</h2>
+    <dl>
+      <div><dt>Why does it ask for Accessibility?</dt><dd>It’s how Android lets one app read another’s screen. Odo asks for Spark Driver’s screen and no other app’s.</dd></div>
+      <div><dt>Does it accept orders for me?</dt><dd>No. It never taps, refreshes or changes anything in Spark.</dd></div>
+      <div><dt>Is it OK with Walmart?</dt><dd>They haven’t approved it. Spark’s terms don’t allow automated tools that collect its data, and reading the offer on your screen might count as one. Only when I press Start never looks at Spark, so pick that if you’d rather not chance it.</dd></div>
+      <div><dt>What if it misses an order?</dt><dd>Add the miles yourself, for today or any other day. You can fix the miles, the day and the pay of any order too.</dd></div>
+      <div><dt>What about a new phone?</dt><dd>Your log comes back from your phone’s own backup, or from the spreadsheet, which Odo can read back in.</dd></div>
+      <div><dt>Is there one for iPhone?</dt><dd>No, only Android.</dd></div>
+      <div><dt>What does it cost?</dt><dd>It’s free, and there’s nothing to buy in it.</dd></div>
+      <div><dt>Is it hard on the battery?</dt><dd>The GPS is only on while it’s counting.</dd></div>
+      <div><dt>Is this tax advice?</dt><dd>No. Odo keeps the log and does the math. Ask whoever does your taxes what you can deduct.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="close">
+  <canvas class="night" aria-hidden="true"></canvas>
+  <svg class="hill" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C28 2 66 36 100 14V41H0Z"/></svg>
+  <svg class="hill ground" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C28 2 66 36 100 14V41H0Z"/></svg>
+  <div class="wrap last">
+    <h2>Miles that count themselves</h2>
+    <a class="btn" href="https://github.com/Jitterzz/odo-updates/releases/latest/download/Odo.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Android</a>
+  </div>
+  <div class="wrap legal">
+    <p>Made by David &amp; Dev. Odo isn’t made by, or connected with, Walmart or Spark Driver.</p>
+    <p><a href="https://github.com/Jitterzz/odo-updates/releases">Every version</a> <a href="licenses.txt">Licenses</a></p>
+  </div>
+</footer>
+
+<div class="dock"><a class="btn" href="https://github.com/Jitterzz/odo-updates/releases/latest/download/Odo.apk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Android</a></div>
+<script src="scene.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
