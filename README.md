@@ -11,18 +11,14 @@
 Accept an order in Spark and drive. Odo counts the miles by GPS, stops after the last drop-off, and keeps the log for your taxes.
 
 <!-- new -->
-### New in Odo 1.1
+### New in Odo 1.2
 
-- A whole new look, with your own car on the road
-- 10 looks, each in light and dark, plus one from your wallpaper. The app icon comes in 8 colors
-- Pick when it counts: every order, the whole time Spark is open, or only when you press Start
-- Add miles for any day you missed, and fix the miles, day or pay on any order
-- A calendar of every day you drove
-- What you earn a mile and an hour, and which stores pay best
-- Tolls, parking and gear, added to what you can deduct
-- A PDF for your tax person, next to the spreadsheet
-- A widget for your home screen, and a button at the top of your phone
-- Your miles stay on your phone, and nobody else can see them
+- Pick your state, and Odo shows what else it lets you deduct
+- Add the part of your car registration that counts as a tax, and your car loan's interest
+- Odo works out how much of those was for work from your odometer, or you type it in
+- Business licenses and state business taxes count too
+- How your state treats tips, and what Missouri and West Virginia give back
+- The tax card on Home counts your costs too, so it matches the Money page
 <!-- /new -->
 
 Already have it? Open **Settings** in Odo and tap **Check for updates**. The [older versions](https://github.com/Jitterzz/odo-updates/releases) are here too.
