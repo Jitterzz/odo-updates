@@ -184,7 +184,7 @@
     g = c.createRadialGradient(sx, sy, 0, sx, sy, sr * 4.6);
     g.addColorStop(0, hex(s.glow, a)); g.addColorStop(0.13, hex(s.glow, a)); g.addColorStop(0.435, hex(s.glow, a * 0.36)); g.addColorStop(1, hex(s.glow, 0));
     c.fillStyle = g; c.fillRect(0, 0, w, h);
-    if (s.moon) { c.beginPath(); c.arc(sx, sy, sr, -0.3 * Math.PI, 0.86 * Math.PI); c.arc(sx - sr * 0.36, sy - sr * 0.24, sr * 0.86, 0.779 * Math.PI, -0.238 * Math.PI, true); c.closePath(); c.fillStyle = s.sun; c.fill(); } else dot(c, sx, sy, sr, down(c, sy - sr, sy + sr, s.sun, s.sun2 || s.sun));
+    if (s.moon) { c.beginPath(); c.arc(sx, sy, sr, -0.4859 * Math.PI, 0.8602 * Math.PI); c.arc(sx - sr * 0.36, sy - sr * 0.24, sr * 0.86, 0.7185 * Math.PI, -0.3442 * Math.PI, true); c.closePath(); c.fillStyle = s.sun; c.fill(); } else dot(c, sx, sy, sr, down(c, sy - sr, sy + sr, s.sun, s.sun2 || s.sun));
     if (s.clouds) for (const [x, y, z, b] of o.clouds || [[0.95, 0.40, 0.92, 0.85], [0.785, 0.75, 0.55, 0.75], [0.98, 0.66, 0.5, 0.6]]) cloud(c, x * w, y * hz, z * k, hex(s.clouds, b * (s.cloudA || 1)));
 
     const haze = (color, top, deep) => down(c, top, top + deep, color, mix(color, low, 0.42));
