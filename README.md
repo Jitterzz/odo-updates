@@ -11,14 +11,13 @@
 Accept an order in Spark and drive. Odo counts the miles by GPS, stops after the last drop-off, and keeps the log for your taxes.
 
 <!-- new -->
-### New in Odo 1.2
+### New in Odo 1.3
 
-- Pick your state, and Odo shows what else it lets you deduct
-- Add the part of your car registration that counts as a tax, and your car loan's interest
-- Odo works out how much of those was for work from your odometer, or you type it in
-- Business licenses and state business taxes count too
-- How your state treats tips, and what Missouri and West Virginia give back
-- The tax card on Home counts your costs too, so it matches the Money page
+- Fixed: an order could keep counting after your last drop-off. Now it stops there, and the drive home isn't added
+- Did an order count too far? Tap it on Home and change the miles
+- The IRS rate for 2027 is in: 76.5¢ a mile since January 1
+- Your 2026 miles keep their own rates. Tap the year at the top of Money to see them
+- The moon in the night looks has its sharp tips back
 <!-- /new -->
 
 Already have it? Open **Settings** in Odo and tap **Check for updates**. The [older versions](https://github.com/Jitterzz/odo-updates/releases) are here too.
